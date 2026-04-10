@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block app_content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if student %}
+        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+            <div>
+                <h3 class="mb-1">{{ student.name }}</h3>
+                <span class="badge bg-primary fs-6">{{ student.combination }}</span>
+            </div>
+            <div class="text-end">
+                <small class="text-muted d-block">Class Level</small>
+                <strong class="fs-5">{{ student.class_level }}</strong>
+            </div>
+        </div>
+
+        {% if report %}
+        <h5 class="text-primary mb-3"><i class="bi bi-mortarboard-fill me-2"></i>My Career Analysis</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr><th>Course</th><th>Status</th><th>Weight</th><th>Cutoff</th><th>Gap</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in report %}
+                    <tr>
+                        <td>
+                            <strong>{{ item.course }}</strong>
+                            <div class="small text-muted">{{ item.code }}</div>
+                        </td>
+                        <td>
+                            {% if item.status == 'Qualified' %}
+                            <span class="badge bg-success">{{ item.status }}</span>
+                            {% elif item.status == 'Borderline' %}
+                            <span class="badge bg-warning text-dark">{{ item.status }}</span>
+                            {% else %}
+                            <span class="badge bg-danger">{{ item.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.weight }}</td>
+                        <td>{{ item.cutoff }}</td>
+                        <td>{{ item.gap }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center mt-4">
+            <i class="bi bi-info-circle me-2"></i>Your academic data has not been entered yet. Please check back later or contact your administrator.
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="alert alert-warning text-center mt-4">
+            <i class="bi bi-exclamation-triangle me-2"></i>Profile not linked. Please contact the school administrator to link your account to your academic records.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
